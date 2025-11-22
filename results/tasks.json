@@ -1,0 +1,144 @@
+{
+    "2025-11-20": [
+        {
+            "name": "Prepare Q4 Report",
+            "description": "Gather all sales data and prepare the Q4 report",
+            "tags": [
+                "work"
+            ],
+            "priority": 5,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-25",
+            "status": "Done",
+            "estimated_time": "3 hours"
+        },
+        {
+            "name": "Team Meeting",
+            "description": "Weekly meeting with the development team to discuss ongoing projects",
+            "tags": [
+                "work",
+                "urgent"
+            ],
+            "priority": 4,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-21",
+            "status": "Done",
+            "estimated_time": "1 hours"
+        },
+        {
+            "name": "Prepare Q3 Report",
+            "description": "Compile and analyze data for Q3 sales report",
+            "tags": [
+                "work"
+            ],
+            "priority": 4,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-24",
+            "status": "Done",
+            "estimated_time": "2.5 hours"
+        },
+        {
+            "name": "Read Research Paper",
+            "description": "Read and summarize the latest paper on deep learning improvements",
+            "tags": [
+                "study",
+                "normal"
+            ],
+            "priority": 3,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-24",
+            "status": "Done",
+            "estimated_time": "2 hours"
+        },
+        {
+            "name": "Morning Jog",
+            "description": "Run for 30 minutes in the park for health\n",
+            "tags": [
+                "health",
+                "optional"
+            ],
+            "priority": 2,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-21",
+            "status": "Done",
+            "estimated_time": "30 min"
+        },
+        {
+            "name": "Doctor Appointment",
+            "description": "Annual checkup with Dr. Ahmed",
+            "tags": [
+                "health",
+                "urgent"
+            ],
+            "priority": 5,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-22",
+            "status": "Done",
+            "estimated_time": "1 hour"
+        },
+        {
+            "name": "Buy Groceries",
+            "description": "Buy vegetables, fruits, and milk for the week",
+            "tags": [
+                "personal",
+                "normal"
+            ],
+            "priority": 3,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-21",
+            "status": "To do",
+            "estimated_time": "1 hour"
+        },
+        {
+            "name": "Evening Yoga",
+            "description": "Do 45 minutes of yoga to relax and stretch",
+            "tags": [
+                "personal",
+                "optional"
+            ],
+            "priority": 2,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-21",
+            "status": "In progress",
+            "estimated_time": "45 min"
+        },
+        {
+            "name": "Grocery Delivery",
+            "description": "Order weekly groceries online\n",
+            "tags": [
+                "personal",
+                "normal"
+            ],
+            "priority": 3,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-22",
+            "status": "Done",
+            "estimated_time": "30 min"
+        },
+        {
+            "name": "sentiment analysis project",
+            "description": "doing project to classifiy reviews ",
+            "tags": [
+                "work"
+            ],
+            "priority": 3,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-23",
+            "status": "In progress",
+            "estimated_time": "3 hours"
+        },
+        {
+            "name": "Write Research Summary",
+            "description": "Summarize findings from recent AI and ML papers",
+            "tags": [
+                "normal",
+                "study"
+            ],
+            "priority": 2,
+            "created_date": "2025-11-20",
+            "due_date": "2025-11-21",
+            "status": "To do",
+            "estimated_time": "2 hours"
+        }
+    ]
+}
