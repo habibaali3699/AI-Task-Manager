@@ -1,85 +1,57 @@
-# AI Task Manager
+# AI Smart Task Manager – Pro Version
 
-AI Task Manager is a smart productivity system built with **Streamlit**, **FAISS**, **Sentence Transformers**, and **Groq LLMs (LLaMA-3.3-70B)**.  
-It allows users to manage tasks, track progress, visualize insights, and generate AI-powered analysis of their daily tasks.
+AI Smart Task Manager is a comprehensive task management system with AI-powered analysis, semantic search, and visualization features. It helps you organize daily tasks, prioritize effectively, and get actionable insights.
 
-The application supports task creation, Kanban workflow, calendar view, advanced filtering, semantic search, embedded vector similarity, and generative task analysis.
+---
 
 ## Features
 
-### 1. Task Management
-- Add tasks with name, description, tags, priority, status, due date, and estimated time  
-- Automatic daily storage in JSON  
-- Semantic search using FAISS and MiniLM embeddings  
-- Auto-tag icons  
-- Intelligent sorting and filtering  
+* Add, edit, and delete tasks.
+* Assign priority, tags, status, and due dates.
+* AI analysis to categorize tasks into urgent, normal, and optional.
+* Suggested daily plan with estimated time and difficulty.
+* Semantic similarity search for related tasks using FAISS.
+* Export tasks to JSON, Excel, or PDF.
+* Visualize task priority, status distribution, tags, and completion trends.
+* Daily and weekly task tracker for performance insights.
 
-### 2. Kanban Board
-- Move tasks across: To Do, In Progress, Done  
-- Delete and update status  
-
-### 3. Calendar View
-- Shows all tasks with due dates  
-- Sortable and filterable task table  
-
-### 4. AI Analysis
-- Groups tasks into: urgent, normal, optional  
-- Suggests estimated time and difficulty  
-- Generates a day plan (morning, afternoon, evening)  
-- Produces a summary and personalized tips  
-- Detects similar tasks using embeddings  
-- Outputs structured JSON  
-
-### 5. Tracker and Insights
-- Task analytics for any date range  
-- Status distribution  
-- Tag distribution  
-- Completed tasks over time  
-- Automated feedback  
-
-## Project Structure
-project/
-│
-├── app.py # Main Streamlit UI
-├── chains.py # AI analysis logic (Groq + LLaMA prompt)
-├── storage.py # FAISS search, embeddings, data loading/saving
-├── tasks.json # Saved tasks per day
-├── tasks.index # FAISS vector index
-└── README.md # Documentation
+---
 
 ## Configuration
-Groq API Key
 
-Edit chains.py:
+### Groq API Key
 
+Edit `chains.py` and set your API key:
+
+```python
 model = ChatGroq(
     groq_api_key="YOUR_API_KEY",
     model_name="llama-3.3-70b-versatile",
     temperature=0
 )
+```
 
-FAISS and Embeddings
+---
 
-Uses all-MiniLM-L6-v2 SentenceTransformer
+### FAISS and Embeddings
 
-Builds a FAISS index automatically whenever tasks are saved
+* Uses `all-MiniLM-L6-v2` SentenceTransformer for embeddings.
+* Builds a FAISS index automatically whenever tasks are saved.
+* Supports semantic similarity search for identifying similar tasks.
 
-Supports semantic similarity search
+---
 
-How AI Analysis Works
+### How AI Analysis Works
 
-Loads tasks
+1. Load tasks from `tasks.json`.
+2. Add similar task suggestions using FAISS.
+3. Pass tasks to the Groq LLM with a structured JSON prompt.
+4. Clean and parse the model output.
+5. Return validated JSON using Pydantic.
 
-Adds similar task suggestions using FAISS
+**Output structure:**
 
-Passes tasks to Groq LLM with a structured JSON prompt
-
-Cleans and parses model output
-
-Returns validated JSON using Pydantic
-
-The output contains:
-
+```json
 {
   "urgent": [],
   "normal": [],
@@ -89,42 +61,43 @@ The output contains:
   "suggested_priority": "",
   "tips": [],
   "day_plan": {
-      "morning": "",
-      "afternoon": "",
-      "evening": ""
+    "morning": "",
+    "afternoon": "",
+    "evening": ""
   },
   "summary": "",
   "similar_tasks": []
 }
+```
 
-Dataset and Storage
+---
 
-Tasks are stored in tasks.json
+## Dataset and Storage
 
-FAISS vector index is stored in tasks.index
+* Tasks are stored in `tasks.json`.
+* FAISS vector index is stored in `tasks.index`.
+* Every day has its own section inside the JSON file.
 
-Every day has its own section inside the JSON file
+---
 
-Customization
+## Customization
 
-You can modify:
+You can modify the following:
 
-Icons
+* Task icons
+* Priority scoring system
+* Sorting rules
+* Embedding model
+* LLM model
+* Prompt instructions for AI analysis
 
-Priority scoring
+---
 
-Sorting rules
+## Requirements
 
-Embedding model
+Include in `requirements.txt`:
 
-LLM model
-
-Prompt instructions
-
-Requirements
-
-Include in requirements.txt:
-
+```
 streamlit
 sentence-transformers
 faiss-cpu
@@ -136,54 +109,33 @@ langchain
 langchain-groq
 groq
 pydantic
+```
 
-Future Enhancements
+---
 
-User authentication
+## Usage
 
-Multi-day task planning
-
-Google Calendar integration
-
-Voice task input
-
-Advanced AI scheduling agent
-## Installation
-
-### 1. Clone the repository
+1. Install dependencies:
 
 ```bash
-git clone https://github.com/your-username/ai-task-manager.git
-cd ai-task-manager
-
-2. Create a virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-
-3. Install dependencies
 pip install -r requirements.txt
+```
 
-If you do not have a requirements.txt, use:
-pip install streamlit sentence-transformers faiss-cpu langchain langchain-groq groq numpy pandas matplotlib seaborn pydantic
+2. Set your Groq API key in `chains.py`.
+3. Run the Streamlit app:
 
-###Running the App
+```bash
 streamlit run app.py
-The app will open at:
-http://localhost:8501
+```
 
-2. Create a virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-3. Install dependencies
-pip install -r requirements.txt
-you do not have a requirements.txt, use:
+4. Open the app in your browser to manage tasks, run AI analysis, and visualize insights.
 
-Running the App
-streamlit run app.py
+---
 
+## Future Enhancements
 
-The app will open at:
-http://localhost:8501
-pip install streamlit sentence-transformers faiss-cpu langchain langchain-groq groq numpy pandas matplotlib seaborn pydantic
+* User authentication and multi-user support.
+* Multi-day and recurring task planning.
+* Google Calendar and Outlook integration.
+* Voice-based task input.
+* Advanced AI scheduling agent for optimal task allocation.
